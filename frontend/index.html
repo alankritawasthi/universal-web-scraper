@@ -1,0 +1,418 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Universal Web Scraper</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <h2>Universal Web Scraper</h2>
+        <span>Version 1.0</span>
+    </header>
+
+    <main>
+
+        <!-- Single Page Scraper -->
+        <section class="hero">
+
+            <h1>Extract Website Data Easily</h1>
+
+            <p>
+                Enter a public website URL and collect useful information.
+            </p>
+
+            <div class="search-box">
+
+                <input
+                    type="url"
+                    id="websiteUrl"
+                    placeholder="https://example.com"
+                >
+
+                <button
+                    id="scrapeButton"
+                    onclick="startScraping()"
+                >
+                    Start Scraping
+                </button>
+
+            </div>
+
+            <p id="status"></p>
+
+        </section>
+
+
+        <!-- Multi-Page Scraper -->
+        <section class="multi-scraper-section">
+
+            <h2>Multi-Page Website Scraper</h2>
+
+            <p>
+                Scrape multiple pages from the same website automatically.
+            </p>
+
+            <div class="search-box">
+
+                <input
+                    type="url"
+                    id="crawlUrl"
+                    placeholder="https://example.com"
+                >
+
+                <input
+                    type="number"
+                    id="maxPages"
+                    min="1"
+                    max="20"
+                    value="5"
+                    placeholder="Maximum pages"
+                >
+
+                <button
+                    id="crawlButton"
+                    onclick="startCrawling()"
+                >
+                    Start Multi-Page Scraping
+                </button>
+
+            </div>
+
+            <p id="crawlStatus"></p>
+
+
+<!-- LIVE CRAWLING PROGRESS -->
+<div id="crawlProgress" class="crawl-progress hidden">
+
+    <div class="progress-header">
+        <div>
+            <h3 id="progressHeading">Website Crawling</h3>
+            <p id="progressMessage">Preparing to crawl website...</p>
+        </div>
+
+        <span id="progressStatus" class="progress-status">
+            Starting
+        </span>
+    </div>
+
+    <div class="progress-count">
+        <span>Pages successfully scraped</span>
+        <strong id="progressCount">0 / 0</strong>
+    </div>
+
+    <div class="progress-track">
+        <div
+            id="progressBar"
+            class="progress-fill"
+            style="width: 0%;"
+        ></div>
+    </div>
+
+    <div class="progress-details">
+        <div>
+            <span>Current page</span>
+            <strong id="currentPage">Waiting...</strong>
+        </div>
+
+        <div>
+            <span>Pages processed</span>
+            <strong id="processedPages">0</strong>
+        </div>
+
+        <div>
+            <span>Failed pages</span>
+            <strong id="failedPages">0</strong>
+        </div>
+    </div>
+
+</div>
+<!-- END LIVE CRAWLING PROGRESS -->
+
+
+            
+<div id="crawlResults" class="results hidden">
+
+    <h3>Multi-Page Scraping Results</h3>
+
+    <p id="totalPages"></p>
+
+    <!-- Multi-page Export Buttons -->
+    <div class="export-buttons">
+
+        <button onclick="exportCrawlData('csv')">
+            Download CSV
+        </button>
+
+        <button onclick="exportCrawlData('xlsx')">
+            Download Excel
+        </button>
+
+        <button onclick="exportCrawlData('json')">
+            Download JSON
+        </button>
+
+    </div>
+
+    <div id="crawlPageResults"></div>
+
+</div>
+
+
+        </section>
+
+
+        <!-- Single Page Scraping Results -->
+        <section id="results" class="results hidden">
+
+            <!-- Search and Filter -->
+            <div class="search-container">
+
+                <input
+                    type="text"
+                    id="resultSearch"
+                    placeholder="Search extracted data..."
+                >
+
+                <button
+                    type="button"
+                    id="clearSearch"
+                >
+                    Clear
+                </button>
+
+            </div>
+
+            <h2>Scraping Results</h2>
+
+
+            <!-- Export Buttons -->
+            <div class="export-buttons">
+
+                <button onclick="exportData('csv')">
+                    Download CSV
+                </button>
+
+                <button onclick="exportData('xlsx')">
+                    Download Excel
+                </button>
+
+                <button onclick="exportData('json')">
+                    Download JSON
+                </button>
+
+            </div>
+
+
+            <!-- Website Title -->
+            <div class="result-card">
+
+                <h3>Website Title</h3>
+
+                <p id="titleResult">-</p>
+
+            </div>
+
+
+            <!-- Headings -->
+            <div class="result-card">
+
+                <h3>Headings</h3>
+
+                <ul id="headingResult"></ul>
+
+            </div>
+
+
+            <!-- Links -->
+            <div class="result-card">
+
+                <h3>Links</h3>
+
+                <ul id="linkResult"></ul>
+
+            </div>
+
+
+            <!-- Paragraphs -->
+            <div class="result-card">
+
+                <h3>Paragraphs</h3>
+
+                <ul id="paragraphResult"></ul>
+
+            </div>
+
+
+            <!-- SEO Metadata -->
+            <div class="result-card">
+
+                <h3>SEO Metadata</h3>
+
+                <p><strong>Description:</strong></p>
+
+                <p id="metadataDescription">-</p>
+
+                <p><strong>Keywords:</strong></p>
+
+                <p id="metadataKeywords">-</p>
+
+            </div>
+
+
+            <!-- HTML Tables -->
+            <div class="result-card">
+
+                <h3>Extracted Tables</h3>
+
+                <div id="tableResult"></div>
+
+            </div>
+
+
+            <!-- Images -->
+            <div class="result-card">
+
+                <h3>Extracted Images</h3>
+
+                <div
+                    id="imageResult"
+                    class="image-results"
+                ></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Scraping History -->
+        <section class="history-section">
+
+            <div class="history-header">
+
+                <h2>Scraping History</h2>
+
+                <button onclick="loadHistory()">
+                    Refresh History
+                </button>
+
+            </div>
+            <div class="history-search">
+
+    <input
+        type="text"
+        id="historySearch"
+        placeholder="Search website history..."
+        oninput="filterHistory()"
+    >
+
+</div>
+
+            <div id="historyList">
+
+                <p>Loading scraping history...</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- History Details -->
+       <!-- History Details -->
+
+<section id="historyDetails" class="results hidden">
+
+    <div class="history-details-header">
+
+        <h2>Saved Scraping Details</h2>
+
+        <button
+            type="button"
+            id="closeHistoryDetails"
+            onclick="closeHistoryDetails()"
+        >
+            ← Back to History
+        </button>
+
+    </div>
+
+            <h2>Saved Scraping Details</h2>
+
+
+            <!-- Website URL -->
+            <div class="result-card">
+
+                <h3>Website URL</h3>
+
+                <p id="historyUrl"></p>
+
+            </div>
+
+
+            <!-- Website Title -->
+            <div class="result-card">
+
+                <h3>Website Title</h3>
+
+                <p id="historyTitle"></p>
+
+            </div>
+
+
+            <!-- Headings -->
+            <div class="result-card">
+
+                <h3>Headings</h3>
+
+                <ul id="historyHeadings"></ul>
+
+            </div>
+
+
+            <!-- Links -->
+            <div class="result-card">
+
+                <h3>Links</h3>
+
+                <ul id="historyLinks"></ul>
+
+            </div>
+
+
+            <!-- Paragraphs -->
+            <div class="result-card">
+
+                <h3>Paragraphs</h3>
+
+                <ul id="historyParagraphs"></ul>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer>
+
+        Universal Web Scraper v1.0 |
+        Built with Python and Flask
+
+    </footer>
+
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
