@@ -1,0 +1,18 @@
+
+services:
+  - type: web
+    name: universal-web-scraper
+    runtime: python
+    plan: free
+
+    buildCommand: pip install -r requirements.txt
+
+    startCommand: "gunicorn backend.app:app --bind 0.0.0.0:$PORT"
+
+    healthCheckPath: /health
+
+    autoDeploy: true
+
+    envVars:
+      - key: DEPLOYMENT_MODE
+        value: portfolio

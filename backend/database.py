@@ -1,4 +1,5 @@
 
+import os
 from contextlib import contextmanager
 import sqlite3
 import json
@@ -6,11 +7,18 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-DB_PATH = BASE_DIR / "database" / "scraper.db"
+DB_PATH = Path(
+    os.environ.get(
+        "SCRAPER_DB_PATH",
+        str(BASE_DIR / "database" / "scraper.db")
+    )
+)
 
 
 @contextmanager
 def get_connection():
+
+    DB_PATH.parent.mkdir(parents=True, exist_ok=True)
 
     connection = sqlite3.connect(DB_PATH)
 
