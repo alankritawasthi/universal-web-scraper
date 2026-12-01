@@ -1,5 +1,9 @@
 # Universal Web Scraper v1.0
 
+**Live Demo:** https://universal-web-scraper-wo7c.onrender.com
+
+A web-based tool to extract website content, links, headings, images, tables and SEO metadata, with CSV, JSON and Excel exports.
+
 A Python-based web scraping application that extracts website content, crawls multiple pages, displays structured results, and exports collected data into CSV, JSON, and Excel formats.
 
 ## Features
