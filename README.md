@@ -23,16 +23,6 @@ A Python-based web scraping application that extracts website content, crawls mu
 - Response-size and download-time limits
 - Automated tests using pytest
 
-## Screenshots
-
-### Main Dashboard
-![Main Dashboard](dashboard.webp)
-
-### Scraping Results
-![Scraping Results](results.webp)
-
-### Scraping History
-![Scraping History](history.webp)
 
 ## Technology Stack
 
