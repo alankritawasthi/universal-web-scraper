@@ -87,8 +87,10 @@ Universal-Web-Scraper/
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_REPOSITORY_URL
+
+git clone https://github.com/alankritawasthi/universal-web-scraper.git
 cd universal-web-scraper
+
 ```
 
 Replace `YOUR_REPOSITORY_URL` with your actual Git repository URL.
@@ -181,7 +183,7 @@ Only scrape websites you are authorized to access. Respect website terms, robots
 At the current development checkpoint:
 
 - 109 automated tests passed
-- 97% total code coverage
+- 94% total code coverage
 - Python compilation check passed
 - Dependency consistency check passed
 - Flask frontend smoke tests returned HTTP 200
